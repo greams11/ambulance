@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #113b46;
+  --color-medis: #11786c;
+  --color-muda: #eaf5f2;
+  --color-darurat: #d95353;
+  --animate-naik: naik 0.6s ease both;
+  --animate-denyut: denyut 2.4s ease-in-out infinite;
+  @keyframes naik { from { opacity: 0; transform: translateY(16px); } }
+  @keyframes denyut { 50% { transform: scale(1.07); } }
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
