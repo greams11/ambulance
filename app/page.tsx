@@ -2,6 +2,7 @@ import AmbulanceArt from "@/components/AmbulanceArt";
 import Icon, { type IconName } from "@/components/Icon";
 import Pesan from "@/components/Pesan";
 import Reveal from "@/components/Reveal";
+import Tracking from "@/components/Tracking";
 import { CONFIG, FAQ, LANGKAH, LAYANAN, PAKET, PRODUK, rp, waLink } from "@/lib/data";
 
 const wrap = "mx-auto max-w-6xl px-5";
@@ -40,7 +41,7 @@ export default function Home() {
             <span className="whitespace-nowrap text-base sm:text-lg">{CONFIG.nama}</span>
           </a>
           <nav className="hidden gap-6 text-sm text-white/80 md:flex">
-            {[["#layanan", "Layanan"], ["#produk", "Produk"], ["#paket", "Paket"], ["#faq", "FAQ"]].map(([h, t]) => (
+            {[["#layanan", "Layanan"], ["#produk", "Produk"], ["#paket", "Paket"], ["#lacak", "Lacak"], ["#faq", "FAQ"]].map(([h, t]) => (
               <a key={h} href={h} className="transition hover:text-white">{t}</a>
             ))}
           </nav>
@@ -82,7 +83,7 @@ export default function Home() {
         </svg>
       </section>
 
-      <section className="-mt-10 pb-6">
+      <section className="relative z-10 -mt-10 pb-6">
         <div className={`${wrap} grid gap-4 sm:grid-cols-2 lg:grid-cols-4`}>
           {KEUNGGULAN.map(([ikon, t, d], i) => (
             <Reveal key={t} delay={i * 80}>
@@ -180,6 +181,13 @@ export default function Home() {
         <div className={wrap}>
           <Judul label="Pemesanan" judul="Isi data, lihat estimasi, kirim lewat WhatsApp" />
           <Pesan />
+        </div>
+      </section>
+
+      <section id="lacak" className="bg-pasir py-16">
+        <div className={wrap}>
+          <Judul label="Lacak pesanan" judul="Pantau perjalanan armada langkah demi langkah" />
+          <Tracking />
         </div>
       </section>
 
